@@ -1,0 +1,19 @@
+<odoo>
+    <record id="email_template_bpm_step_validation" model="mail.template">
+        <field name="name">BPM: Notification de Validation d'Étape</field>
+        <field name="model_id" ref="custom_bpm.model_bpm_instance"/>
+        <field name="subject">Action attendue sur {{ object.res_name }}</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p>Bonjour,</p>
+                <p>Une étape du workflow a été validée. L'enregistrement <strong>{{ object.res_name }}</strong> nécessite votre attention.</p>
+                <div style="margin: 16px 0px 16px 0px;">
+                    <a t-att-href="'/web#id=%s&amp;model=%s&amp;view_type=form' % (object.res_id, object.res_model)"
+                       style="background-color: #875A7B; padding: 8px 16px 8px 16px; text-decoration: none; color: #fff; border-radius: 5px;">
+                        Accéder à l'enregistrement
+                    </a>
+                </div>
+            </div>
+        </field>
+    </record>
+</odoo>

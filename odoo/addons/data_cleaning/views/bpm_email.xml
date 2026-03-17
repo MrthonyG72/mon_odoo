@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="email_template_bpm_notification" model="mail.template">
+            <field name="name">BPM Notification</field>
+            <field name="model_id" ref="model_bpm_instance"/>
+            <field name="subject">Action requise : {{ object.name }}</field>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p>Bonjour,</p>
+                    <p>Le processus pour <strong>{{ object.res_name }}</strong> attend votre validation.</p>
+                    <br/>
+                    <a t-att-href="'/web#id=%s&amp;model=%s&amp;view_type=form' % (object.res_id, object.res_model)"
+                       style="background-color: #875A7B; padding: 10px 20px; color: white; text-decoration: none; border-radius: 5px;">
+                        Ouvrir l'enregistrement
+                    </a>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>
